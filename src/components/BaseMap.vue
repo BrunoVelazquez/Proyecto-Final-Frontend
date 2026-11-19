@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import ButtonComp from './ButtonComp.vue'
 import FilterCard from './FilterCard.vue'

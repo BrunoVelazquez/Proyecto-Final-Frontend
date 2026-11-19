@@ -8,7 +8,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 // https://vite.dev/config/
 export default defineConfig({
     server: {
-      allowedHosts: ['.ngrok-free.dev', '.ngrok-free.app'],
+      allowedHosts: ['.ngrok-free.dev', '.ngrok-free.app', 'slimy-bears-switch.loca.lt', 'careful-knowledgestorm-heavy-biggest.trycloudflare.com'],
       proxy: {
         '/api': {
           target: 'http://127.0.0.1:8000',

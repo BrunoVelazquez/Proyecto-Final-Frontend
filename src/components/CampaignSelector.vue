@@ -1,24 +1,16 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { getCampaigns } from '../api/campaignsApi'
-import { getGrupos, createGrupo } from '../api/gruposApi'
 import { api } from '../api/api.js'
 import CampaignChartsModal from './CampaignChartsModal.vue'
-import GroupAdminModal from './GroupAdminModal.vue'
 
 const emit = defineEmits(['select', 'logout'])
 
 const campaigns = ref([])
-const grupos = ref([])
 const activeTab = ref('personales')
 const selectedCampaigns = ref([])
 
-const canCreateCampaign = computed(() => {
-  if (activeTab.value === 'personales') return true
-  const activeGroup = grupos.value.find(g => g.id === activeTab.value)
-  if (activeGroup && activeGroup.mi_rol === 'IA') return false
-  return true
-})
+const canCreateCampaign = computed(() => true)
 
 function isSelected(c) {
   return selectedCampaigns.value.some(sel => sel.id === c.id)
@@ -57,19 +49,8 @@ async function loadData() {
   loading.value = true
   error.value = ''
   try {
-    const [campRes, grupRes] = await Promise.all([
-      getCampaigns(activeTab.value === 'personales' ? null : activeTab.value),
-      getGrupos()
-    ])
-    grupos.value = grupRes.data?.grupos ?? []
-    const camps = campRes.data?.campaigns ?? []
-    
-    const currentRole = activeTab.value === 'personales' 
-      ? 'IP' 
-      : grupos.value.find(g => g.id === activeTab.value)?.mi_rol || 'IP'
-      
-    camps.forEach(c => c.mi_rol = currentRole)
-    campaigns.value = camps
+    const campRes = await getCampaigns()
+    campaigns.value = campRes.data?.campaigns ?? []
   } catch {
     error.value = 'Error al cargar los datos. Por favor, intenta nuevamente.'
   } finally {
@@ -82,32 +63,6 @@ watch(activeTab, () => {
   loadData()
 })
 
-const showGroupAdmin = ref(false)
-const showCreateGroupModal = ref(false)
-const newGroupName = ref('')
-const newGroupDesc = ref('')
-const groupAdminId = ref(null)
-
-function openGroupAdmin() {
-  if (activeTab.value === 'personales') return
-  groupAdminId.value = activeTab.value
-  showGroupAdmin.value = true
-}
-
-async function doCreateGroup() {
-  if (!newGroupName.value) return
-  try {
-    const { data } = await createGrupo({ nombre: newGroupName.value, descripcion: newGroupDesc.value })
-    showCreateGroupModal.value = false
-    newGroupName.value = ''
-    newGroupDesc.value = ''
-    activeTab.value = data.id
-    await loadData()
-  } catch (err) {
-    alert(err.response?.data?.error || 'Error al crear grupo')
-  }
-}
-
 const mockLoading = ref(false)
 
 async function doMockUpload() {
@@ -116,9 +71,6 @@ async function doMockUpload() {
   try {
     const form = new FormData()
     form.append('title', 'Campaña Mock (Desde JSON)')
-    if (activeTab.value !== 'personales') {
-      form.append('grupo_id', activeTab.value)
-    }
     await api.post('/api/campaigns/mock/', form)
     // Refresh list
     await loadData()
@@ -135,7 +87,6 @@ const gpsFile = ref(null)
 const campaignTitle = ref('')
 const campaignDescription = ref('')
 const campaignDate = ref('')
-const campaignGroupId = ref('')
 const isDraggingImages = ref(false)
 const isDraggingGps = ref(false)
 const uploadStatus = ref('idle') // 'idle' | 'uploading' | 'success' | 'error'
@@ -200,7 +151,6 @@ async function doUpload() {
     form.append('title', campaignTitle.value)
     if (campaignDescription.value) form.append('description', campaignDescription.value)
     if (campaignDate.value) form.append('date', campaignDate.value)
-    if (campaignGroupId.value) form.append('grupo_id', campaignGroupId.value)
     imageFiles.value.forEach(f => form.append('imagenes', f))
     if (gpsFile.value) form.append('gps_log', gpsFile.value)
     await api.post('/api/campaigns/', form, {
@@ -255,25 +205,16 @@ async function doUpload() {
 
       <!-- Content when loaded without error -->
       <template v-else>
-        <!-- Tabs -->
         <div class="tabs-container">
           <div class="tabs">
-            <button class="tab-btn" :class="{active: activeTab === 'personales'}" @click="activeTab = 'personales'">
+            <button class="tab-btn active" @click="activeTab = 'personales'">
               Personales
             </button>
-            <button v-for="g in grupos" :key="g.id" class="tab-btn" :class="{active: activeTab === g.id}" @click="activeTab = g.id">
-              {{ g.nombre }}
-            </button>
-            <button class="tab-btn btn-new-group" @click="showCreateGroupModal = true">+ Nuevo Grupo</button>
-          </div>
-          <div v-if="activeTab !== 'personales'" class="tab-actions">
-             <button class="btn-group-admin" @click="openGroupAdmin">Configuración del Grupo</button>
           </div>
         </div>
 
-        <!-- Cargar nueva campaña button -->
         <div v-if="canCreateCampaign" class="new-campaign-container">
-          <div class="campaign-item new-campaign-item" @click="showUploadModal = true; campaignGroupId = activeTab === 'personales' ? '' : activeTab">
+          <div class="campaign-item new-campaign-item" @click="showUploadModal = true">
             <div class="campaign-info">
               <span class="campaign-title">Cargar nueva campaña</span>
               <span class="campaign-desc">Subir imágenes y un log GPS opcional para analizar</span>
@@ -333,36 +274,6 @@ async function doUpload() {
       @close="showChartsModal = false; selectedChartsCampaignId = null"
     />
 
-    <GroupAdminModal 
-      :show="showGroupAdmin"
-      :grupoId="groupAdminId"
-      @close="showGroupAdmin = false; groupAdminId = null"
-      @deleted="activeTab = 'personales'; loadData()"
-    />
-
-    <!-- Modal Nuevo Grupo -->
-    <Teleport to="body">
-      <Transition name="uc-fade">
-        <div v-if="showCreateGroupModal" class="uc-backdrop" @click.self="showCreateGroupModal = false">
-          <div class="uc-card" style="max-width: 400px; padding-bottom: 20px;">
-            <div class="uc-header">
-              <h2 class="uc-title">Nuevo Grupo</h2>
-              <button class="uc-close" @click="showCreateGroupModal = false">✕</button>
-            </div>
-            <div class="uc-body">
-              <div class="uc-field-group">
-                <input type="text" v-model="newGroupName" placeholder="Nombre del grupo" class="uc-input" />
-                <textarea v-model="newGroupDesc" placeholder="Descripción opcional" class="uc-input uc-textarea"></textarea>
-              </div>
-              <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
-                <button class="uc-btn-primary" @click="doCreateGroup">Crear Grupo</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
-
     <!-- Upload Campaign Modal -->
     <Teleport to="body">
       <Transition name="uc-fade">
@@ -404,10 +315,6 @@ async function doUpload() {
                     onfocus="(this.type='date')"
                     onblur="(this.value === '' ? this.type='text' : this.type='date')"
                   />
-                  <select v-model="campaignGroupId" class="uc-input">
-                    <option value="">Personal (Sin grupo)</option>
-                    <option v-for="g in grupos" :key="g.id" :value="g.id">{{ g.nombre }}</option>
-                  </select>
                 </div>
 
                 <!-- Images section -->

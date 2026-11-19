@@ -10,6 +10,7 @@ const error = ref('')
 const loading = ref(false)
 
 async function doLogin() {
+  if (loading.value) return
   loading.value = true
   error.value = ''
   try {
@@ -17,15 +18,27 @@ async function doLogin() {
       mail: mail.value,
       password: password.value
     })
-    if (data.token) {
-      localStorage.setItem('token', data.token)
-      if (data.user) {
-        localStorage.setItem('user', JSON.stringify(data.user))
-      }
-      emit('success')
+    if (data.error || data.detail) {
+      throw new Error(data.error ?? data.detail)
     }
+    const token = data.token ?? data.access ?? data.access_token
+    if (!token) {
+      throw new Error('La respuesta de inicio de sesión no contiene un token.')
+    }
+
+    localStorage.setItem('token', token)
+    if (data.user) {
+      localStorage.setItem('user', JSON.stringify(data.user))
+    }
+    emit('success')
   } catch (err) {
-    error.value = err.response?.data?.detail ?? 'Error al iniciar sesión. Verifica tus credenciales.'
+    error.value =
+      err.response?.data?.detail ??
+      err.response?.data?.error ??
+      (err.message && err.message !== 'Network Error' ? err.message : null) ??
+      (err.code === 'ECONNABORTED'
+        ? 'El servidor tardó demasiado en responder.'
+        : 'Error al iniciar sesión. Verifica tus credenciales.')
   } finally {
     loading.value = false
   }

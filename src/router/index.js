@@ -10,11 +10,6 @@ const router = createRouter({
       component: HomeView,
     },
     {
-      path: '/invitations/:token/accept',
-      name: 'accept-invite',
-      component: () => import('../views/AcceptInviteView.vue'),
-    },
-    {
       path: '/about',
       name: 'about',
       component: () => import('../views/AboutView.vue'),

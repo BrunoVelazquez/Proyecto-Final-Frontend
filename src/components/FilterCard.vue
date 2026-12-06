@@ -28,7 +28,7 @@ defineEmits(['change', 'toggleCampaign', 'clearCategories', 'selectAllCategories
             :checked="visibleCampaignIds.includes(c.id)"
             @change="$emit('toggleCampaign', c.id)"
           />
-          <span class="legend-shape-icon" v-html="getCampaignShapeSvg(i, '#5b5394', 6)"></span>
+          <span class="legend-shape-icon" v-html="getCampaignShapeSvg(i, '#7c6fd6', 6)"></span>
           <label :for="'camp-' + c.id">{{ c.title ?? c.name ?? `Campaña #${c.id}` }}</label>
         </div>
       </div>

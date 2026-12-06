@@ -154,13 +154,14 @@ defineEmits([
   text-overflow: ellipsis;
   font-family: monospace;
 }
-.lb-close :deep(button) {
+button.btn.lb-close {
   background: #fee2e2;
   border: 1px solid #fca5a5;
   color: #b91c1c;
   border-radius: 50%;
   width: 28px;
   height: 28px;
+  padding: 0;
   font-size: 15px;
   cursor: pointer;
   display: flex;
@@ -168,7 +169,7 @@ defineEmits([
   justify-content: center;
   transition: all 0.15s;
 }
-.lb-close :deep(button:hover) {
+button.btn.lb-close:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: #ffffff;

@@ -397,32 +397,36 @@ defineExpose({ loadSelectedCampaign })
   left: 50%;
   transform: translateX(-50%);
   z-index: 1001;
-  background: rgba(30, 20, 60, 0.92);
-  color: white;
+  background: rgba(248, 247, 255, 0.96);
+  border: 1px solid rgba(124, 111, 214, 0.35);
+  color: #2b2648;
   padding: 12px 20px;
   border-radius: 50px;
   display: flex;
   align-items: center;
   gap: 14px;
   font-size: 13px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 22px rgba(76, 68, 128, 0.2);
+  backdrop-filter: blur(6px);
   pointer-events: auto;
   white-space: nowrap;
 }
 
 .move-cancel-btn {
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.3);
-  color: white;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
   padding: 5px 12px;
   border-radius: 20px;
   cursor: pointer;
   font-size: 12px;
-  transition: background 0.15s;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
 }
 .move-cancel-btn:hover {
-  background: rgba(231, 76, 60, 0.7);
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
 }
 
 /* Coast Snap Status Banner */
@@ -438,19 +442,22 @@ defineExpose({ loadSelectedCampaign })
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 22px rgba(76, 68, 128, 0.18);
+  backdrop-filter: blur(6px);
   pointer-events: auto;
   white-space: nowrap;
-  color: white;
+  color: #2b2648;
 }
 
 .snap-loading, .snap-snapping {
-  background: rgba(30, 20, 60, 0.9);
+  background: rgba(248, 247, 255, 0.96);
+  border: 1px solid rgba(124, 111, 214, 0.35);
+  color: #3b3370;
 }
 .snap-preview {
-  background: rgba(14, 43, 80, 0.94);
-  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: rgba(248, 247, 255, 0.97);
+  border: 1px solid rgba(124, 111, 214, 0.4);
+  color: #2b2648;
   gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
@@ -461,10 +468,14 @@ defineExpose({ loadSelectedCampaign })
   padding: 12px 22px;
 }
 .snap-done {
-  background: rgba(29, 158, 117, 0.92);
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
 }
 .snap-error {
-  background: rgba(220, 53, 69, 0.92);
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
 }
 
 /* Confirm / Cancel buttons inside the preview banner */
@@ -480,22 +491,23 @@ defineExpose({ loadSelectedCampaign })
   white-space: nowrap;
 }
 .snap-confirm-btn {
-  background: rgba(34, 211, 238, 0.22);
-  border: 1px solid rgba(34, 211, 238, 0.55);
-  color: #22d3ee;
+  background: #7c6fd6;
+  border: 1px solid #7c6fd6;
+  color: #ffffff;
 }
 .snap-confirm-btn:hover {
-  background: rgba(34, 211, 238, 0.38);
+  background: #6356c2;
+  border-color: #6356c2;
 }
 .snap-cancel-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: rgba(255, 255, 255, 0.75);
+  background: #ffffff;
+  border: 1px solid #d6d1f0;
+  color: #5548b0;
 }
 .snap-cancel-btn:hover {
-  background: rgba(231, 76, 60, 0.5);
-  border-color: rgba(231, 76, 60, 0.7);
-  color: white;
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
 }
 
 @keyframes spin {
@@ -620,26 +632,27 @@ defineExpose({ loadSelectedCampaign })
 }
 
 .btn-place {
-  background: #0f3460;
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.3);
+  background: #7c6fd6;
+  color: #ffffff;
+  border: 1px solid #7c6fd6;
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
   align-self: flex-start;
   transition: all 0.2s;
 }
 
 .btn-place:hover:not(:disabled) {
-  background: #1a4a7a;
-  color: #bee3f8;
+  background: #6356c2;
+  border-color: #6356c2;
 }
 
 .btn-place:disabled {
-  background: #2d3748;
-  color: #a0aec0;
-  border-color: #4a5568;
+  background: #e2def5;
+  color: #8c86b0;
+  border-color: #d6d1f0;
   cursor: not-allowed;
 }
 
@@ -671,48 +684,73 @@ defineExpose({ loadSelectedCampaign })
 }
 
 .btn-edit {
-  background: #0f3460;
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.3);
+  background: #ebe8fc;
+  color: #4c3fa8;
+  border: 1px solid rgba(124, 111, 214, 0.35);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
   align-self: flex-start;
   transition: all 0.2s;
 }
 
 .btn-edit:hover {
-  background: #1a4a7a;
-  color: #bee3f8;
+  background: #dfdafa;
+  color: #3b3370;
 }
 
-.pill-trigger-btn :deep(button) {
-  background-color: #0f3460;
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.3);
+button.btn.pill-trigger-btn {
+  background-color: #f8f7ff;
+  color: #4c3fa8;
+  border: 1px solid rgba(124, 111, 214, 0.38);
   border-radius: 50px;
-  padding: 14px 26px;
-  font-weight: bold;
+  padding: 12px 24px;
+  font-weight: 700;
   font-size: 14px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(76, 68, 128, 0.18);
   cursor: pointer;
-  transition: all 0.2s;
+  /* transition: all 0.2s; */
 }
-.pill-trigger-btn :deep(button:hover) {
-  background-color: #1a4a7a;
-  color: #bee3f8;
-  border-color: rgba(144, 205, 244, 0.5);
+button.btn.pill-trigger-btn:hover:not(:disabled),
+button.btn.pill-trigger-btn:focus-visible:not(:disabled) {
+  background-color: #ebe8fc;
+  color: #3b3370;
+  border-color: #7c6fd6;
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 68, 128, 0.24);
+}
+button.btn.pill-trigger-btn:active:not(:disabled) {
+  background-color: #dfdafa;
+  color: #3b3370;
+  border-color: #6356c2;
+  transform: translateY(0);
+}
+button.btn.pill-trigger-btn:disabled {
+  background-color: #eeecfb;
+  color: #9690b8;
+  border-color: #d6d1f0;
+  opacity: 0.75;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.pill-calibrate-btn :deep(button) {
-  background-color: #0f3460;
-  color: #90cdf4;
+button.btn.pill-calibrate-btn {
+  background-color: #7c6fd6;
+  color: #ffffff;
+  border-color: #7c6fd6;
 }
-.pill-calibrate-btn :deep(button:hover) {
-  background-color: #1a4a7a;
-  color: #bee3f8;
+button.btn.pill-calibrate-btn:hover:not(:disabled),
+button.btn.pill-calibrate-btn:focus-visible:not(:disabled) {
+  background-color: #6356c2;
+  color: #ffffff;
+  border-color: #6356c2;
+}
+button.btn.pill-calibrate-btn:active:not(:disabled) {
+  background-color: #5548b0;
+  color: #ffffff;
+  border-color: #5548b0;
 }
 
 

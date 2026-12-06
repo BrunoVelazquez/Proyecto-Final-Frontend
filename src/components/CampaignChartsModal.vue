@@ -387,7 +387,7 @@ const yAxisTicks = computed(() => {
                         class="bar-fill"
                         :style="{
                           height: (item.count / maxBarValue) * 100 + '%',
-                          backgroundColor: hoveredCategory === item.category ? '#1a4a7a' : '#0f3460',
+                          backgroundColor: hoveredCategory === item.category ? '#c9c2f2' : '#e3dff9',
                           borderColor: item.color
                         }"
                       ></div>

@@ -164,8 +164,8 @@ const summaryEntries = computed(() =>
 
 .mic-action-btn {
   flex: 1;
-  background-color: #0f3460;
-  color: #90cdf4;
+  background-color: #7c6fd6;
+  color: #ffffff;
   border: none;
   padding: 10px 4px;
   font-weight: bold;
@@ -174,17 +174,18 @@ const summaryEntries = computed(() =>
   transition: all 0.2s;
 }
 .mic-action-btn:hover {
-  background-color: #1a4a7a;
-  color: #bee3f8;
+  background-color: #6356c2;
+  color: #ffffff;
 }
 
 .mic-move-btn {
-  background-color: #0d284a;
-  border-left: 1px solid rgba(144, 205, 244, 0.25);
+  background-color: #ebe8fc;
+  color: #4c3fa8;
+  border-left: 1px solid rgba(124, 111, 214, 0.28);
 }
 .mic-move-btn:hover {
-  background-color: #163d6b;
-  color: #bee3f8;
+  background-color: #dfdafa;
+  color: #3b3370;
 }
 
 /* Slide-in animation */

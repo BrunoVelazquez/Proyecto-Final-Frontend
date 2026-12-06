@@ -164,43 +164,44 @@ function handleCancel() {
 }
 
 .offset-calibrator {
-  background: #1a1f35;
-  border: 1px solid #2d3748;
+  background: #f8f7ff;
+  border: 1px solid rgba(124, 111, 214, 0.25);
   border-radius: 14px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  color: #e2e8f0;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  color: #2b2648;
+  box-shadow: 0 8px 28px rgba(76, 68, 128, 0.16);
 }
 
 .oc-header {
   display: flex;
   align-items: center;
   gap: 8px;
-  border-bottom: 1px solid #2d3748;
+  border-bottom: 1px solid #e2def5;
   padding-bottom: 10px;
 }
 .oc-icon { font-size: 18px; }
 .oc-title {
   font-size: 14px;
   font-weight: 700;
-  color: #90cdf4;
+  color: #3b3370;
 }
 
 .oc-instruction {
   font-size: 12px;
-  color: #a0aec0;
+  color: #645e8c;
   line-height: 1.5;
 }
-.oc-instruction strong { color: #e2e8f0; }
+.oc-instruction strong { color: #2b2648; }
 
 .oc-photo-row {
   display: flex;
   gap: 10px;
   align-items: center;
-  background: #0f1929;
+  background: #eeecfb;
+  border: 1px solid #dcd7f2;
   border-radius: 8px;
   padding: 8px;
 }
@@ -210,7 +211,7 @@ function handleCancel() {
   object-fit: cover;
   border-radius: 6px;
   flex-shrink: 0;
-  border: 1px solid #2d3748;
+  border: 1px solid #d6d1f0;
 }
 .oc-photo-info {
   flex: 1;
@@ -218,14 +219,15 @@ function handleCancel() {
 }
 .oc-photo-name {
   font-size: 10px;
-  color: #a0aec0;
+  color: #4c4673;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .oc-photo-ts {
   font-size: 11px;
-  color: #68d391;
+  color: #15803d;
+  font-weight: 600;
   margin-top: 3px;
 }
 
@@ -237,11 +239,11 @@ function handleCancel() {
 .oc-offset-label {
   font-size: 13px;
   text-align: center;
-  color: #a0aec0;
+  color: #645e8c;
 }
 .oc-offset-label strong {
   font-size: 16px;
-  color: #f6ad55;
+  color: #5548b0;
   letter-spacing: 0.5px;
 }
 .oc-slider {
@@ -249,7 +251,7 @@ function handleCancel() {
   appearance: none;
   height: 4px;
   border-radius: 4px;
-  background: #4a5568;
+  background: #d6d1f0;
   outline: none;
   cursor: pointer;
 }
@@ -258,9 +260,9 @@ function handleCancel() {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #f97316;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  background: #7c6fd6;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(76, 68, 128, 0.35);
   cursor: grab;
 }
 .oc-slider::-webkit-slider-thumb:active { cursor: grabbing; }
@@ -269,7 +271,7 @@ function handleCancel() {
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  color: #4a5568;
+  color: #847ea8;
 }
 
 .oc-actions {
@@ -287,18 +289,19 @@ function handleCancel() {
   transition: all 0.15s;
 }
 .oc-btn-cancel {
-  background: #2d3748;
-  color: #a0aec0;
+  background: #ffffff;
+  color: #5548b0;
+  border: 1px solid #d6d1f0;
 }
-.oc-btn-cancel:hover { background: #4a5568; color: #e2e8f0; }
+.oc-btn-cancel:hover { background: #eeecfb; color: #3b3370; border-color: #7c6fd6; }
 .oc-btn-apply {
-  background: #0f3460;
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.3);
+  background: #7c6fd6;
+  color: #ffffff;
+  border: 1px solid #7c6fd6;
 }
 .oc-btn-apply:hover {
-  background: #1a4a7a;
-  color: #bee3f8;
+  background: #6356c2;
+  border-color: #6356c2;
 }
 
 .oc-waiting .oc-instruction { text-align: center; padding: 8px 0; }

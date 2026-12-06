@@ -116,16 +116,17 @@ defineEmits([
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(4px);
+  background: rgba(76, 68, 128, 0.42);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .lb-panel {
-  background: #1a1a2e;
+  background: #f8f7ff;
+  border: 1px solid rgba(124, 111, 214, 0.24);
   border-radius: 14px;
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 70px rgba(76, 68, 128, 0.24);
   display: flex;
   flex-direction: column;
   width: 92vw;
@@ -139,34 +140,38 @@ defineEmits([
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: #16213e;
-  border-bottom: 1px solid #0f3460;
+  background: #eeecfb;
+  border-bottom: 1px solid rgba(124, 111, 214, 0.2);
   flex-shrink: 0;
 }
 .lb-title {
   flex: 1;
   font-size: 14px;
-  color: #a0aec0;
+  font-weight: 600;
+  color: #3b3370;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: monospace;
 }
 .lb-close :deep(button) {
-  background: #e53e3e;
-  border: none;
-  color: white;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
   border-radius: 50%;
   width: 28px;
   height: 28px;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.15s;
 }
 .lb-close :deep(button:hover) {
-  background: #c53030;
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
 }
 
 .lb-body {
@@ -183,19 +188,22 @@ defineEmits([
   left: 50%;
   transform: translateX(-50%);
   padding: 10px 24px;
-  background: rgba(45, 55, 72, 0.95);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d6d1f0;
   backdrop-filter: blur(4px);
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 14px;
-  color: #68d391;
+  color: #15803d;
   font-weight: bold;
   text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 24px rgba(76, 68, 128, 0.18);
   z-index: 1000;
   pointer-events: none;
 }
 .lb-floating-status.error {
-  color: #fc8181;
+  color: #b91c1c;
+  border-color: #fca5a5;
+  background: #fef2f2;
 }
 
 /* Fade Transition */

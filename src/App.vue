@@ -15,6 +15,6 @@ html,
   height: 100%;
   overflow: hidden;
   font-family: 'Inter', system-ui, sans-serif;
-  background: #0f172a;
+  background: #f4f3ff;
 }
 </style>

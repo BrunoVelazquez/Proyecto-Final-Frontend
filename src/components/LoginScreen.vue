@@ -87,18 +87,18 @@ async function doLogin() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(7, 6, 20, 0.88);
-  backdrop-filter: blur(14px);
+  background: rgba(76, 68, 128, 0.35);
+  backdrop-filter: blur(12px);
   padding: 20px;
 }
 
 .login-card {
   width: 100%;
   max-width: 420px;
-  background: #1a1535;
-  border: 1px solid rgba(144, 205, 244, 0.2);
+  background: #f8f7ff;
+  border: 1px solid rgba(124, 111, 214, 0.24);
   border-radius: 20px;
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  box-shadow: 0 28px 70px rgba(76, 68, 128, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -107,20 +107,21 @@ async function doLogin() {
 .login-header {
   padding: 32px 32px 20px;
   text-align: center;
-  border-bottom: 1px solid rgba(144, 205, 244, 0.12);
+  background: #eeecfb;
+  border-bottom: 1px solid rgba(124, 111, 214, 0.18);
 }
 
 .login-header h2 {
   margin: 0;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #90cdf4;
+  color: #3b3370;
 }
 
 .login-header p {
   margin: 8px 0 0;
   font-size: 0.9rem;
-  color: rgba(167,167,220,0.7);
+  color: #645e8c;
 }
 
 .login-body {
@@ -142,16 +143,16 @@ async function doLogin() {
 .field-group label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #3b3370;
 }
 
 .login-input {
   width: 100%;
   padding: 12px 14px;
-  background: rgba(15, 52, 96, 0.15);
-  border: 1px solid rgba(144, 205, 244, 0.22);
+  background: #ffffff;
+  border: 1px solid #d6d1f0;
   border-radius: 10px;
-  color: #e2e8f0;
+  color: #2b2648;
   font-size: 0.95rem;
   outline: none;
   transition: all 0.2s;
@@ -159,8 +160,9 @@ async function doLogin() {
 }
 
 .login-input:focus {
-  border-color: #90cdf4;
-  background: rgba(15, 52, 96, 0.35);
+  border-color: #7c6fd6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(124, 111, 214, 0.16);
 }
 
 .login-btn {
@@ -168,8 +170,8 @@ async function doLogin() {
   width: 100%;
   padding: 12px;
   border-radius: 10px;
-  background: #3b82f6;
-  color: white;
+  background: #7c6fd6;
+  color: #ffffff;
   font-size: 1rem;
   font-weight: 600;
   border: none;
@@ -182,12 +184,13 @@ async function doLogin() {
 }
 
 .login-btn:hover:not(:disabled) {
-  background: #2563eb;
+  background: #6356c2;
   transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(124, 111, 214, 0.3);
 }
 
 .login-btn:disabled {
-  background: rgba(59, 130, 246, 0.5);
+  background: rgba(124, 111, 214, 0.45);
   cursor: not-allowed;
 }
 
@@ -195,11 +198,11 @@ async function doLogin() {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(239,68,68,0.1);
-  border: 1px solid rgba(239,68,68,0.3);
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
   border-radius: 10px;
   padding: 12px 16px;
-  color: #fca5a5;
+  color: #b91c1c;
   font-size: 0.87rem;
   margin-bottom: 20px;
 }
@@ -208,8 +211,8 @@ async function doLogin() {
   display: inline-block;
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }

@@ -185,7 +185,7 @@ const campaignBarStats = computed(() => {
     return {
       label: c.title || c.name || `Campaña #${c.id}`,
       count: count,
-      color: '#90cdf4',
+      color: '#7c6fd6',
       subtext: `${c.image_count || 0} imágenes`,
       id: c.id
     }
@@ -283,7 +283,7 @@ const yAxisTicks = computed(() => {
                   cy="90"
                   :r="donutRadius"
                   fill="transparent"
-                  stroke="rgba(255,255,255,0.05)"
+                  stroke="#eeecfb"
                   stroke-width="32"
                 />
                 <g transform="rotate(-90 90 90)">
@@ -417,7 +417,7 @@ const yAxisTicks = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(7, 6, 20, 0.82);
+  background: rgba(76, 68, 128, 0.36);
   backdrop-filter: blur(10px);
   padding: 20px;
 }
@@ -428,10 +428,10 @@ const yAxisTicks = computed(() => {
   max-height: 92vh;
   display: flex;
   flex-direction: column;
-  background: #1a1535;
-  border: 1px solid rgba(144, 205, 244, 0.25);
+  background: #f8f7ff;
+  border: 1px solid rgba(124, 111, 214, 0.24);
   border-radius: 20px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 28px 75px rgba(76, 68, 128, 0.2);
   overflow: hidden;
 }
 
@@ -440,8 +440,8 @@ const yAxisTicks = computed(() => {
   align-items: center;
   justify-content: space-between;
   padding: 20px 28px 16px;
-  border-bottom: 1px solid rgba(144, 205, 244, 0.15);
-  background: rgba(15, 52, 96, 0.2);
+  border-bottom: 1px solid rgba(124, 111, 214, 0.18);
+  background: #eeecfb;
 }
 
 .header-left {
@@ -457,8 +457,8 @@ const yAxisTicks = computed(() => {
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
-  background: rgba(15, 52, 96, 0.5);
-  border: 1px solid rgba(144, 205, 244, 0.3);
+  background: #e3dff9;
+  border: 1px solid rgba(124, 111, 214, 0.3);
   border-radius: 12px;
 }
 
@@ -466,19 +466,19 @@ const yAxisTicks = computed(() => {
   margin: 0;
   font-size: 1.3rem;
   font-weight: 700;
-  color: #90cdf4;
+  color: #3b3370;
 }
 
 .modal-subtitle {
   margin: 2px 0 0;
   font-size: 0.82rem;
-  color: rgba(167, 167, 220, 0.7);
+  color: #645e8c;
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #90cdf4;
+  color: #5548b0;
   font-size: 1.4rem;
   cursor: pointer;
   padding: 4px 10px;
@@ -486,8 +486,8 @@ const yAxisTicks = computed(() => {
   transition: all 0.2s;
 }
 .close-btn:hover {
-  background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 /* Toolbar */
@@ -496,8 +496,8 @@ const yAxisTicks = computed(() => {
   align-items: center;
   justify-content: space-between;
   padding: 14px 28px;
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(144, 205, 244, 0.1);
+  background: #f3f1fc;
+  border-bottom: 1px solid rgba(124, 111, 214, 0.15);
   flex-wrap: wrap;
   gap: 12px;
 }
@@ -511,13 +511,13 @@ const yAxisTicks = computed(() => {
 .selector-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #a5b4fc;
+  color: #4c3fa8;
 }
 
 .view-select {
-  background: #0f3460;
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.35);
+  background: #ffffff;
+  color: #2b2648;
+  border: 1px solid #d6d1f0;
   padding: 7px 14px;
   border-radius: 10px;
   font-size: 0.88rem;
@@ -526,19 +526,20 @@ const yAxisTicks = computed(() => {
   outline: none;
 }
 .view-select:focus {
-  border-color: #90cdf4;
+  border-color: #7c6fd6;
+  box-shadow: 0 0 0 3px rgba(124, 111, 214, 0.15);
 }
 
 .total-summary-badge {
-  background: rgba(15, 52, 96, 0.4);
-  border: 1px solid rgba(144, 205, 244, 0.25);
+  background: #ebe8fc;
+  border: 1px solid rgba(124, 111, 214, 0.28);
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 0.85rem;
-  color: #e2e8f0;
+  color: #3b3370;
 }
 .total-summary-badge strong {
-  color: #90cdf4;
+  color: #5548b0;
 }
 
 /* Body */
@@ -553,12 +554,13 @@ const yAxisTicks = computed(() => {
 }
 
 .chart-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(144, 205, 244, 0.15);
+  background: #ffffff;
+  border: 1px solid #e2def5;
   border-radius: 16px;
   padding: 20px;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 4px 16px rgba(92, 79, 179, 0.06);
 }
 
 .chart-card-header {
@@ -567,7 +569,7 @@ const yAxisTicks = computed(() => {
   justify-content: space-between;
   margin-bottom: 18px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid #eeecfb;
 }
 
 .card-title-group {
@@ -577,7 +579,7 @@ const yAxisTicks = computed(() => {
 }
 
 .grid-icon {
-  color: #90cdf4;
+  color: #7c6fd6;
   font-weight: bold;
   letter-spacing: -2px;
 }
@@ -585,13 +587,13 @@ const yAxisTicks = computed(() => {
 .card-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: #2b2648;
 }
 
 .tag-badge {
-  background: rgba(144, 205, 244, 0.15);
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.3);
+  background: #ebe8fc;
+  color: #5548b0;
+  border: 1px solid rgba(124, 111, 214, 0.28);
   font-size: 0.72rem;
   padding: 2px 8px;
   border-radius: 6px;
@@ -600,8 +602,8 @@ const yAxisTicks = computed(() => {
 
 .mode-toggle-pills {
   display: flex;
-  background: rgba(15, 52, 96, 0.4);
-  border: 1px solid rgba(144, 205, 244, 0.25);
+  background: #eeecfb;
+  border: 1px solid rgba(124, 111, 214, 0.24);
   border-radius: 20px;
   padding: 2px;
   margin-left: 12px;
@@ -610,7 +612,7 @@ const yAxisTicks = computed(() => {
 .mode-pill {
   background: transparent;
   border: none;
-  color: rgba(203, 213, 225, 0.8);
+  color: #645e8c;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 4px 10px;
@@ -620,14 +622,14 @@ const yAxisTicks = computed(() => {
 }
 
 .mode-pill.active {
-  background: #0f3460;
-  color: #90cdf4;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  background: #7c6fd6;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(124, 111, 214, 0.28);
 }
 
 .summary-label {
   font-size: 0.82rem;
-  color: rgba(167, 167, 220, 0.7);
+  color: #645e8c;
 }
 
 /* Donut Section */
@@ -641,7 +643,7 @@ const yAxisTicks = computed(() => {
 .donut-svg {
   width: 220px;
   height: 220px;
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 6px 14px rgba(76, 68, 128, 0.14));
 }
 
 .donut-slice {
@@ -651,17 +653,17 @@ const yAxisTicks = computed(() => {
 .donut-slice:hover,
 .donut-slice.is-hovered {
   stroke-width: 36;
-  filter: brightness(1.15);
+  filter: brightness(1.08);
 }
 
 .donut-center-title {
-  fill: #a5b4fc;
+  fill: #645e8c;
   font-size: 11px;
   font-weight: 600;
 }
 
 .donut-center-count {
-  fill: #fff;
+  fill: #2b2648;
   font-size: 14px;
   font-weight: 700;
 }
@@ -673,7 +675,7 @@ const yAxisTicks = computed(() => {
   justify-content: left;
   gap: 14px 22px;
   padding: 10px 14px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid #eeecfb;
 }
 
 .legend-item {
@@ -681,7 +683,7 @@ const yAxisTicks = computed(() => {
   align-items: center;
   gap: 7px;
   font-size: 0.83rem;
-  color: #cbd5e1;
+  color: #3b3370;
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 6px;
@@ -689,8 +691,8 @@ const yAxisTicks = computed(() => {
 }
 .legend-item:hover,
 .legend-item.is-hovered {
-  background: rgba(144, 205, 244, 0.12);
-  color: #fff;
+  background: #eeecfb;
+  color: #2b2648;
 }
 
 .legend-dot {
@@ -701,7 +703,7 @@ const yAxisTicks = computed(() => {
 }
 
 .legend-val {
-  color: #90cdf4;
+  color: #5548b0;
   font-weight: 600;
 }
 
@@ -719,7 +721,7 @@ const yAxisTicks = computed(() => {
   justify-content: space-between;
   text-align: right;
   width: 36px;
-  color: rgba(167, 167, 220, 0.6);
+  color: #645e8c;
   font-size: 0.75rem;
   padding-bottom: 24px;
 }
@@ -753,7 +755,7 @@ const yAxisTicks = computed(() => {
 
 .grid-line {
   width: 100%;
-  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  border-top: 1px dashed rgba(124, 111, 214, 0.22);
 }
 
 .bars-row {
@@ -794,15 +796,15 @@ const yAxisTicks = computed(() => {
   border-top: 3px solid;
   border-radius: 4px 4px 0 0;
   transition: height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(76, 68, 128, 0.12);
 }
 
 .bar-tooltip {
   position: absolute;
   top: -28px;
-  background: #0f3460;
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.4);
+  background: #3b3370;
+  color: #ffffff;
+  border: 1px solid rgba(124, 111, 214, 0.4);
   padding: 3px 8px;
   border-radius: 6px;
   font-size: 0.73rem;
@@ -828,7 +830,7 @@ const yAxisTicks = computed(() => {
   transform-origin: top right;
   margin-top: 6px;
   font-size: 0.72rem;
-  color: rgba(167, 167, 220, 0.8);
+  color: #4c4673;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -844,7 +846,7 @@ const yAxisTicks = computed(() => {
   justify-content: center;
   gap: 12px;
   padding: 40px 0;
-  color: rgba(167, 167, 220, 0.7);
+  color: #645e8c;
 }
 
 .state-box.empty {
@@ -857,8 +859,8 @@ const yAxisTicks = computed(() => {
 .spinner-ring {
   width: 24px;
   height: 24px;
-  border: 3px solid rgba(144, 205, 244, 0.2);
-  border-top-color: #90cdf4;
+  border: 3px solid rgba(124, 111, 214, 0.22);
+  border-top-color: #7c6fd6;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -868,9 +870,9 @@ const yAxisTicks = computed(() => {
 }
 
 .error-banner {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
   padding: 14px 20px;
   border-radius: 12px;
   margin: 10px 0;
@@ -882,16 +884,16 @@ const yAxisTicks = computed(() => {
 /* Footer */
 .modal-footer {
   padding: 16px 28px;
-  background: rgba(15, 52, 96, 0.15);
-  border-top: 1px solid rgba(144, 205, 244, 0.15);
+  background: #f3f1fc;
+  border-top: 1px solid rgba(124, 111, 214, 0.16);
   display: flex;
   justify-content: flex-end;
 }
 
 .btn-primary {
-  background: #0f3460;
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.35);
+  background: #7c6fd6;
+  color: #ffffff;
+  border: 1px solid #7c6fd6;
   padding: 10px 22px;
   border-radius: 10px;
   font-weight: bold;
@@ -900,7 +902,8 @@ const yAxisTicks = computed(() => {
   transition: all 0.2s;
 }
 .btn-primary:hover {
-  background: #1a4a7a;
-  color: #bee3f8;
+  background: #6356c2;
+  border-color: #6356c2;
+  box-shadow: 0 4px 14px rgba(124, 111, 214, 0.3);
 }
 </style>

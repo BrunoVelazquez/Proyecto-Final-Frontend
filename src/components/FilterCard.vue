@@ -75,7 +75,7 @@ defineEmits(['change', 'toggleCampaign', 'clearCategories', 'selectAllCategories
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid #5b5394;
+  border-bottom: 2px solid #7c6fd6;
   padding-bottom: 8px;
 }
 .card-header h4 {
@@ -95,14 +95,14 @@ defineEmits(['change', 'toggleCampaign', 'clearCategories', 'selectAllCategories
 .action-link {
   background: transparent;
   border: none;
-  color: #5b5394;
+  color: #7c6fd6;
   font-size: 11px;
   cursor: pointer;
   text-decoration: underline;
   padding: 0;
 }
 .action-link:hover {
-  color: #3a3363;
+  color: #6356c2;
 }
 .filter-section {
   display: flex;
@@ -151,8 +151,8 @@ defineEmits(['change', 'toggleCampaign', 'clearCategories', 'selectAllCategories
   transition: background 0.15s, border-color 0.15s;
 }
 .checkbox-row input[type="checkbox"]:checked {
-  background: #5b5394;
-  border-color: #5b5394;
+  background: #7c6fd6;
+  border-color: #7c6fd6;
 }
 .checkbox-row input[type="checkbox"]:checked::after {
   content: '';

@@ -152,7 +152,7 @@ const summaryEntries = computed(() =>
 }
 .mic-cat-count {
   font-weight: bold;
-  color: #5b5394;
+  color: #7c6fd6;
 }
 
 .mic-action-row {

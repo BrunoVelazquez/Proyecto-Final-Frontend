@@ -194,7 +194,7 @@ const donutSlices = computed(() => {
             <div class="lb-section-title">Label Distribution</div>
             <div class="lb-donut-wrap">
               <svg class="lb-donut-svg" viewBox="0 0 130 130">
-                <circle cx="65" cy="65" :r="donutRadius" fill="transparent" stroke="rgba(255,255,255,0.05)" stroke-width="20" />
+                <circle cx="65" cy="65" :r="donutRadius" fill="transparent" stroke="#eeecfb" stroke-width="20" />
                 <g transform="rotate(-90 65 65)">
                   <circle
                     v-for="slice in donutSlices"
@@ -255,20 +255,20 @@ const donutSlices = computed(() => {
 .lb-sidebar {
   width: 260px;
   flex-shrink: 0;
-  background: #16213e;
-  border-left: 1px solid #0f3460;
+  background: #f8f7ff;
+  border-left: 1px solid rgba(124, 111, 214, 0.2);
   display: flex;
   flex-direction: column;
-  color: #cbd5e0;
+  color: #2b2648;
   overflow: hidden;
 }
 .lb-sidebar h4 {
   padding: 12px;
   margin: 0;
   font-size: 14px;
-  background: #0f3460;
-  color: #90cdf4;
-  border-bottom: 1px solid #2d3748;
+  background: #eeecfb;
+  color: #3b3370;
+  border-bottom: 1px solid rgba(124, 111, 214, 0.18);
   flex-shrink: 0;
 }
 
@@ -297,62 +297,66 @@ const donutSlices = computed(() => {
 button.btn.lb-tool-btn {
   width: 100%;
   padding: 6px 12px;
-  border: 1px solid #4a5568;
+  border: 1px solid #d6d1f0;
   border-radius: 6px;
-  background: #2d3748;
-  color: #e2e8f0;
+  background: #ffffff;
+  color: #3b3370;
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
   transition: all 0.15s;
 }
 button.btn.lb-tool-btn:hover,
 button.btn.lb-tool-btn.active {
-  background: #1d9e75;
-  border-color: #1d9e75;
-  color: white;
+  background: #7c6fd6;
+  border-color: #7c6fd6;
+  color: #ffffff;
 }
 button.btn.lb-tool-btn-delete {
-  background: #4a1f1f;
-  border-color: #e53e3e;
-  color: #fc8181;
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
 }
 button.btn.lb-tool-btn-delete:hover {
-  background: #e53e3e;
-  color: white;
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
 }
 button.btn.lb-tool-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.5;
   cursor: not-allowed;
-  background: #2d3748;
-  border-color: #4a5568;
-  color: #a0aec0;
+  background: #f1effc;
+  border-color: #e2def5;
+  color: #9690b8;
 }
 
 /* ── Cambiar a ── */
 .lb-change-section {
   padding: 8px 12px;
-  border-top: 1px solid #2d3748;
-  border-bottom: 1px solid #2d3748;
+  border-top: 1px solid #e2def5;
+  border-bottom: 1px solid #e2def5;
   flex-shrink: 0;
 }
 .lb-change-label {
   display: block;
   font-size: 11px;
-  color: #a0aec0;
+  font-weight: 600;
+  color: #645e8c;
   margin-bottom: 4px;
 }
 .lb-class-select {
   width: 100%;
-  background: #1a202c;
-  border: 1px solid #4a5568;
-  color: #e2e8f0;
+  background: #ffffff;
+  border: 1px solid #d6d1f0;
+  color: #2b2648;
   border-radius: 6px;
   padding: 6px 8px;
   font-size: 12px;
   cursor: pointer;
 }
 .lb-class-select:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
+  background: #f1effc;
   cursor: not-allowed;
 }
 
@@ -363,20 +367,21 @@ button.btn.lb-tool-btn:disabled {
   justify-content: space-between;
 }
 .lb-vis-toggle-all {
-  background: none;
-  border: 1px solid #4a5568;
+  background: #ffffff;
+  border: 1px solid #d6d1f0;
   border-radius: 4px;
-  color: #a0aec0;
+  color: #5548b0;
   font-size: 10px;
+  font-weight: 600;
   padding: 2px 6px;
   cursor: pointer;
   transition: all 0.15s;
 }
 .lb-vis-toggle-all:hover,
 .lb-vis-toggle-all.active {
-  background: #2d3748;
-  color: #fc8181;
-  border-color: #fc8181;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
 }
 
 .lb-category-list {
@@ -398,7 +403,7 @@ button.btn.lb-tool-btn:disabled {
   display: none;
 }
 .lb-cat-summary:hover {
-  background: #1a202c;
+  background: #eeecfb;
 }
 .lb-cat-summary.hidden {
   opacity: 0.5;
@@ -407,7 +412,7 @@ button.btn.lb-tool-btn:disabled {
 .lb-cat-summary::before {
   content: "▶";
   font-size: 9px;
-  color: #a0aec0;
+  color: #7c6fd6;
   display: inline-block;
   transition: transform 0.2s;
 }
@@ -423,7 +428,7 @@ button.btn.lb-tool-btn:disabled {
 }
 .lb-vis-label {
   flex: 1;
-  color: #e2e8f0;
+  color: #2b2648;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -449,7 +454,7 @@ button.btn.lb-tool-btn:disabled {
 .lb-cat-empty {
   padding: 0 8px 8px 24px;
   font-size: 11px;
-  color: #718096;
+  color: #847ea8;
   font-style: italic;
 }
 
@@ -463,11 +468,15 @@ button.btn.lb-tool-btn:disabled {
   transition: background 0.1s, opacity 0.15s;
 }
 .lb-box-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: #eeecfb;
 }
 .lb-box-item.selected {
-  background: rgba(144, 205, 244, 0.15);
-  color: #90cdf4;
+  background: #ebe8fc;
+  color: #4c3fa8;
+}
+.lb-box-item.selected .lb-box-label {
+  color: #4c3fa8;
+  font-weight: 600;
 }
 .lb-box-item.hidden {
   opacity: 0.45;
@@ -479,7 +488,7 @@ button.btn.lb-tool-btn:disabled {
   overflow: hidden;
   text-overflow: ellipsis;
   flex: 1;
-  color: #cbd5e0;
+  color: #4c4673;
   min-width: 0;
 }
 
@@ -488,7 +497,7 @@ button.btn.lb-tool-btn:disabled {
   padding: 10px 12px;
   font-size: 12px;
   font-weight: 600;
-  color: #90cdf4;
+  color: #4c3fa8;
   flex-shrink: 0;
   user-select: none;
 }
@@ -503,10 +512,10 @@ button.btn.lb-tool-btn:disabled {
   overflow-y: auto;
   box-sizing: border-box;
   padding: 12px;
-  background: #1a202c;
-  border-top: 1px solid #2d3748;
-  border-bottom: 1px solid #2d3748;
-  box-shadow: 0 -4px 12px rgba(0,0,0,0.4);
+  background: #ffffff;
+  border-top: 1px solid #d6d1f0;
+  border-bottom: 1px solid #e2def5;
+  box-shadow: 0 -6px 20px rgba(76, 68, 128, 0.12);
   z-index: 10;
 }
 .lb-chart-header {
@@ -514,15 +523,15 @@ button.btn.lb-tool-btn:disabled {
   align-items: center;
   justify-content: space-between;
   font-size: 11px;
-  color: #a0aec0;
+  color: #645e8c;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #2d3748;
+  border-bottom: 1px solid #eeecfb;
 }
 .btn-open-global-charts {
-  background: #0f3460;
-  color: #90cdf4;
-  border: 1px solid rgba(144, 205, 244, 0.4);
+  background: #ebe8fc;
+  color: #4c3fa8;
+  border: 1px solid rgba(124, 111, 214, 0.35);
   padding: 4px 8px;
   border-radius: 6px;
   font-size: 10px;
@@ -531,7 +540,7 @@ button.btn.lb-tool-btn:disabled {
   transition: all 0.2s;
 }
 .btn-open-global-charts:hover {
-  background: #1a4a7a;
+  background: #dfdafa;
   transform: scale(1.03);
 }
 .lb-chart-section {
@@ -540,7 +549,7 @@ button.btn.lb-tool-btn:disabled {
 .lb-section-title {
   font-size: 11px;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #3b3370;
   margin-bottom: 8px;
 }
 .lb-donut-wrap {
@@ -560,12 +569,12 @@ button.btn.lb-tool-btn:disabled {
   stroke-width: 24;
 }
 .lb-donut-title {
-  fill: #a5b4fc;
+  fill: #645e8c;
   font-size: 10px;
   font-weight: 600;
 }
 .lb-donut-count {
-  fill: #fff;
+  fill: #2b2648;
   font-size: 13px;
   font-weight: 700;
 }
@@ -581,7 +590,7 @@ button.btn.lb-tool-btn:disabled {
   align-items: center;
   gap: 4px;
   font-size: 10px;
-  color: #cbd5e0;
+  color: #3b3370;
   min-width: 0;
 }
 .lb-legend-dot {
@@ -598,7 +607,7 @@ button.btn.lb-tool-btn:disabled {
   min-width: 0;
 }
 .lb-legend-val {
-  color: #90cdf4;
+  color: #5548b0;
   font-weight: 600;
 }
 .lb-bar-container {
@@ -606,7 +615,7 @@ button.btn.lb-tool-btn:disabled {
   gap: 6px;
   height: 145px;
   padding-top: 10px;
-  background: rgba(0,0,0,0.15);
+  background: #f3f1fc;
   border-radius: 6px;
   padding: 8px;
 }
@@ -615,7 +624,7 @@ button.btn.lb-tool-btn:disabled {
   flex-direction: column;
   justify-content: space-between;
   font-size: 9px;
-  color: #718096;
+  color: #645e8c;
   text-align: right;
   width: 18px;
 }
@@ -640,7 +649,7 @@ button.btn.lb-tool-btn:disabled {
 .lb-grid-line {
   width: 100%;
   height: 1px;
-  background: rgba(255,255,255,0.06);
+  background: rgba(124, 111, 214, 0.16);
 }
 .lb-bars-row {
   position: relative;
@@ -683,7 +692,7 @@ button.btn.lb-tool-btn:disabled {
   transform-origin: top right;
   margin-top: 2px;
   font-size: 8px;
-  color: #a0aec0;
+  color: #4c4673;
   max-width: 45px;
   white-space: nowrap;
   overflow: hidden;
@@ -693,8 +702,8 @@ button.btn.lb-tool-btn:disabled {
 .lb-bar-tooltip {
   position: absolute;
   bottom: 100%;
-  background: #0f3460;
-  color: #fff;
+  background: #3b3370;
+  color: #ffffff;
   font-size: 9px;
   padding: 2px 5px;
   border-radius: 4px;
@@ -713,8 +722,8 @@ button.btn.lb-tool-btn:disabled {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  background: #1a202c;
-  border-top: 1px solid #2d3748;
+  background: #f3f1fc;
+  border-top: 1px solid #e2def5;
   position: relative;
 }
 
@@ -723,10 +732,10 @@ button.btn.lb-chart-btn {
   margin: 0;
   padding: 14px;
   border: none;
-  border-bottom: 1px solid #2d3748;
+  border-bottom: 1px solid #e2def5;
   border-radius: 0;
-  background: #2d3748;
-  color: #e2e8f0;
+  background: #eeecfb;
+  color: #3b3370;
   cursor: pointer;
   font-size: 14px;
   font-weight: bold;
@@ -734,8 +743,8 @@ button.btn.lb-chart-btn {
   text-align: center;
 }
 button.btn.lb-chart-btn:hover {
-  background: #3c4a63;
-  color: #90cdf4;
+  background: #e3dff9;
+  color: #4c3fa8;
 }
 
 button.btn.lb-save-btn {
@@ -744,19 +753,19 @@ button.btn.lb-save-btn {
   padding: 14px;
   border: none;
   border-radius: 0;
-  background: #1d9e75;
-  color: white;
+  background: #7c6fd6;
+  color: #ffffff;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
   transition: background 0.15s;
 }
 button.btn.lb-save-btn:hover {
-  background: #178a64;
+  background: #6356c2;
 }
 button.btn.lb-save-btn:disabled {
-  background: #2d3748;
-  color: #a0aec0;
+  background: #e2def5;
+  color: #8c86b0;
   cursor: not-allowed;
 }
 </style>

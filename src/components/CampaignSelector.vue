@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted} from 'vue'
 import { getCampaigns } from '../api/campaignsApi'
 import { api } from '../api/api.js'
 import CampaignChartsModal from './CampaignChartsModal.vue'
@@ -7,7 +7,6 @@ import CampaignChartsModal from './CampaignChartsModal.vue'
 const emit = defineEmits(['select', 'logout'])
 
 const campaigns = ref([])
-const activeTab = ref('personales')
 const selectedCampaigns = ref([])
 
 const canCreateCampaign = computed(() => true)
@@ -58,11 +57,6 @@ async function loadData() {
   }
 }
 
-watch(activeTab, () => {
-  selectedCampaigns.value = []
-  loadData()
-})
-
 const mockLoading = ref(false)
 
 async function doMockUpload() {
@@ -84,20 +78,28 @@ async function doMockUpload() {
 const showUploadModal = ref(false)
 const imageFiles = ref([])
 const gpsFile = ref(null)
+const modelFile = ref(null)
 const campaignTitle = ref('')
 const campaignDescription = ref('')
 const campaignDate = ref('')
 const isDraggingImages = ref(false)
 const isDraggingGps = ref(false)
+const isDraggingModel = ref(false)
 const uploadStatus = ref('idle') // 'idle' | 'uploading' | 'success' | 'error'
 const uploadProgress = ref(0)
 const uploadError = ref('')
+
+const MAX_MODEL_MB = 200
 
 const imagePreviewUrls = computed(() =>
   imageFiles.value.map(f => ({ name: f.name, url: URL.createObjectURL(f), size: formatSize(f.size) }))
 )
 const totalSize = computed(() =>
-  formatSize(imageFiles.value.reduce((acc, f) => acc + f.size, 0) + (gpsFile.value?.size ?? 0))
+  formatSize(
+    imageFiles.value.reduce((acc, f) => acc + f.size, 0) +
+      (gpsFile.value?.size ?? 0) +
+      (modelFile.value?.size ?? 0)
+  )
 )
 const canUpload = computed(() => imageFiles.value.length > 0 && campaignTitle.value.trim() !== '' && uploadStatus.value !== 'uploading')
 
@@ -119,6 +121,23 @@ function setGpsFile(file) {
   uploadError.value = ''
   gpsFile.value = file
 }
+function setModelFile(file) {
+  if (!file) return
+  if (!/\.pt$/i.test(file.name)) {
+    uploadError.value = 'El modelo debe ser un archivo .pt de PyTorch/Ultralytics.'
+    return
+  }
+  if (file.size === 0) {
+    uploadError.value = 'El archivo de modelo está vacío.'
+    return
+  }
+  if (file.size > MAX_MODEL_MB * 1024 * 1024) {
+    uploadError.value = `El modelo supera el límite máximo de ${MAX_MODEL_MB} MB.`
+    return
+  }
+  uploadError.value = ''
+  modelFile.value = file
+}
 function onImageDrop(e) {
   isDraggingImages.value = false
   addImages(e.dataTransfer.files)
@@ -127,9 +146,14 @@ function onGpsDrop(e) {
   isDraggingGps.value = false
   if (e.dataTransfer.files[0]) setGpsFile(e.dataTransfer.files[0])
 }
+function onModelDrop(e) {
+  isDraggingModel.value = false
+  if (e.dataTransfer.files[0]) setModelFile(e.dataTransfer.files[0])
+}
 function clearUpload() {
   imageFiles.value = []
   gpsFile.value = null
+  modelFile.value = null
   campaignTitle.value = ''
   campaignDescription.value = ''
   campaignDate.value = ''
@@ -153,8 +177,10 @@ async function doUpload() {
     if (campaignDate.value) form.append('date', campaignDate.value)
     imageFiles.value.forEach(f => form.append('imagenes', f))
     if (gpsFile.value) form.append('gps_log', gpsFile.value)
+    if (modelFile.value) form.append('modelo', modelFile.value)
     await api.post('/api/campaigns/', form, {
       headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 0,
       onUploadProgress(e) {
         if (e.total) uploadProgress.value = Math.round((e.loaded / e.total) * 100)
       },
@@ -205,14 +231,6 @@ async function doUpload() {
 
       <!-- Content when loaded without error -->
       <template v-else>
-        <div class="tabs-container">
-          <div class="tabs">
-            <button class="tab-btn active" @click="activeTab = 'personales'">
-              Personales
-            </button>
-          </div>
-        </div>
-
         <div v-if="canCreateCampaign" class="new-campaign-container">
           <div class="campaign-item new-campaign-item" @click="showUploadModal = true">
             <div class="campaign-info">
@@ -393,6 +411,38 @@ async function doUpload() {
                       <span class="uc-gps-size">{{ formatSize(gpsFile.size) }}</span>
                     </div>
                     <button class="uc-gps-remove" @click="gpsFile = null">✕ Quitar</button>
+                  </div>
+                </div>
+
+                <!-- Custom Model (.pt) section -->
+                <div class="uc-label">
+                  <span>Modelo de detección (.pt)</span>
+                  <span class="uc-badge optional">opcional</span>
+                </div>
+
+                <div
+                  class="uc-dropzone uc-gps-zone"
+                  :class="{ 'drag-over': isDraggingModel, 'has-files': modelFile !== null }"
+                  @dragover.prevent="isDraggingModel = true"
+                  @dragleave.prevent="isDraggingModel = false"
+                  @drop.prevent="onModelDrop"
+                >
+                  <div v-if="!modelFile" class="uc-dz-empty uc-gps-empty">
+                    <p class="uc-dz-text">Arrastrá tu modelo .pt aquí<br><span>o hacé clic para seleccionarlo</span></p>
+                    <p class="uc-dz-hint">Pesos PyTorch / Ultralytics · Máx. {{ MAX_MODEL_MB }} MB · Uso único para esta campaña</p>
+                    <label class="uc-pick-btn secondary">
+                      Seleccionar modelo .pt
+                      <input type="file" accept=".pt" class="uc-sr-only"
+                        @change="e => { setModelFile(e.target.files[0]); e.target.value = '' }" />
+                    </label>
+                  </div>
+                  <div v-else class="uc-gps-row">
+                    <span class="uc-gps-icon">🧠</span>
+                    <div class="uc-gps-info">
+                      <span class="uc-gps-name">{{ modelFile.name }}</span>
+                      <span class="uc-gps-size">{{ formatSize(modelFile.size) }} · se usará solo en esta campaña</span>
+                    </div>
+                    <button class="uc-gps-remove" @click="modelFile = null">✕ Quitar</button>
                   </div>
                 </div>
 

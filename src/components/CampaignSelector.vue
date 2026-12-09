@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted} from 'vue'
-import { getCampaigns } from '../api/campaignsApi'
+import { getCampaigns, deleteCampaign } from '../api/campaignsApi'
 import { api } from '../api/api.js'
 import CampaignChartsModal from './CampaignChartsModal.vue'
 
@@ -40,6 +40,58 @@ function openChartsForCampaign(campaignId) {
   showChartsModal.value = true
 }
 
+const campaignToDelete = ref(null)
+const deleting = ref(false)
+const deleteError = ref('')
+
+function canDeleteCampaign(c) {
+  return c.status !== 'processing'
+}
+
+function requestDeleteCampaign(c) {
+  if (!canDeleteCampaign(c)) return
+  campaignToDelete.value = c
+  deleteError.value = ''
+}
+
+function cancelDeleteCampaign() {
+  if (deleting.value) return
+  campaignToDelete.value = null
+  deleteError.value = ''
+}
+
+async function confirmDeleteCampaign() {
+  if (!campaignToDelete.value || deleting.value) return
+  deleting.value = true
+  deleteError.value = ''
+  const targetId = campaignToDelete.value.id
+  try {
+    await deleteCampaign(targetId)
+    campaigns.value = campaigns.value.filter(c => c.id !== targetId)
+    selectedCampaigns.value = selectedCampaigns.value.filter(c => c.id !== targetId)
+    campaignToDelete.value = null
+  } catch (err) {
+    const status = err.response?.status
+    const backendMsg =
+      err.response?.data?.detail ??
+      err.response?.data?.error ??
+      err.response?.data?.message
+    if (backendMsg) {
+      deleteError.value = backendMsg
+    } else if (status === 409) {
+      deleteError.value = 'No se puede eliminar una campaña mientras está en procesamiento.'
+    } else if (status === 403) {
+      deleteError.value = 'No tienes permiso para eliminar esta campaña.'
+    } else if (status === 404) {
+      deleteError.value = 'La campaña no existe o ya fue eliminada.'
+    } else {
+      deleteError.value = 'Error al eliminar la campaña. Intenta nuevamente.'
+    }
+  } finally {
+    deleting.value = false
+  }
+}
+
 onMounted(async () => {
   await loadData()
 })
@@ -49,7 +101,10 @@ async function loadData() {
   error.value = ''
   try {
     const campRes = await getCampaigns()
-    campaigns.value = campRes.data?.campaigns ?? []
+    const refreshed = campRes.data?.campaigns ?? []
+    campaigns.value = refreshed
+    const selectedIds = new Set(selectedCampaigns.value.map(sel => sel.id))
+    selectedCampaigns.value = refreshed.filter(c => selectedIds.has(c.id))
   } catch {
     error.value = 'Error al cargar los datos. Por favor, intenta nuevamente.'
   } finally {
@@ -214,6 +269,30 @@ async function doUpload() {
           </div>
         </div>
         <div class="header-actions">
+          <button
+            class="refresh-btn"
+            @click="loadData"
+            :disabled="loading"
+            title="Actualizar lista de campañas"
+          >
+            <svg
+              class="refresh-icon"
+              :class="{ spinning: loading }"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+            Actualizar
+          </button>
           <button class="logout-btn" @click="$emit('logout')" title="Cerrar sesión">Salir</button>
         </div>
       </div>
@@ -237,14 +316,6 @@ async function doUpload() {
               <span class="campaign-title">Cargar nueva campaña</span>
               <span class="campaign-desc">Subir imágenes y un log GPS opcional para analizar</span>
             </div>
-          </div>
-          <!-- Botón de mock -->
-          <div class="campaign-item new-campaign-item mock-campaign-item" @click="doMockUpload" style="margin-top: 8px;">
-            <div class="campaign-info">
-              <span class="campaign-title">Cargar campaña mock (Pruebas)</span>
-              <span class="campaign-desc">{{ mockLoading ? 'Procesando...' : 'Simula la subida y procesamiento con resultados estáticos' }}</span>
-            </div>
-            <div v-if="mockLoading" class="spinner-ring" style="margin-right: 8px;"></div>
           </div>
         </div>
 
@@ -277,6 +348,20 @@ async function doUpload() {
           </div>
           <div class="item-actions">
             <button class="item-chart-btn" title="Ver estadísticas de esta campaña" @click.stop="openChartsForCampaign(c.id)">📊</button>
+            <button
+              class="item-delete-btn"
+              :disabled="!canDeleteCampaign(c)"
+              :title="canDeleteCampaign(c) ? 'Eliminar campaña' : 'No se puede eliminar mientras está en procesamiento'"
+              @click.stop="requestDeleteCampaign(c)"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+              </svg>
+            </button>
           </div>
         </li>
         </ul>
@@ -294,6 +379,33 @@ async function doUpload() {
       :initialCampaignId="selectedChartsCampaignId"
       @close="showChartsModal = false; selectedChartsCampaignId = null"
     />
+
+    <!-- Delete Confirmation Modal -->
+    <Teleport to="body">
+      <Transition name="uc-fade">
+        <div v-if="campaignToDelete" class="uc-backdrop" @click.self="cancelDeleteCampaign">
+          <div class="delete-confirm-card">
+            <h3 class="delete-confirm-title">Eliminar campaña</h3>
+            <p class="delete-confirm-text">
+              ¿Seguro que deseas eliminar
+              <strong>{{ campaignToDelete.title ?? campaignToDelete.name ?? `Campaña #${campaignToDelete.id}` }}</strong>?
+              Dejará de aparecer en la lista y en el mapa.
+            </p>
+            <div v-if="deleteError" class="error-banner" style="margin-bottom: 14px;">
+              <span>⚠</span> {{ deleteError }}
+            </div>
+            <div class="delete-confirm-actions">
+              <button class="delete-cancel-btn" @click="cancelDeleteCampaign" :disabled="deleting">
+                Cancelar
+              </button>
+              <button class="delete-confirm-btn" @click="confirmDeleteCampaign" :disabled="deleting">
+                {{ deleting ? 'Eliminando…' : 'Eliminar' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
 
     <!-- Upload Campaign Modal -->
     <Teleport to="body">
@@ -596,6 +708,116 @@ async function doUpload() {
 .item-chart-btn:hover {
   background: #dfdafa;
   transform: scale(1.08);
+}
+
+.item-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  color: #b91c1c;
+  padding: 7px 9px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.item-delete-btn:hover:not(:disabled) {
+  background: #fecaca;
+  border-color: #f87171;
+  transform: scale(1.08);
+}
+.item-delete-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.delete-confirm-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(43, 38, 72, 0.22);
+  border: 1px solid rgba(124, 111, 214, 0.2);
+}
+.delete-confirm-title {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #3b3370;
+}
+.delete-confirm-text {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b466b;
+}
+.delete-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.delete-cancel-btn {
+  background: #f3f2fb;
+  border: 1px solid rgba(124, 111, 214, 0.3);
+  color: #4c3fa8;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.delete-cancel-btn:hover:not(:disabled) {
+  background: #e6e2fa;
+}
+.delete-confirm-btn {
+  background: #dc2626;
+  border: 1px solid #b91c1c;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.delete-confirm-btn:hover:not(:disabled) {
+  background: #b91c1c;
+}
+.delete-cancel-btn:disabled,
+.delete-confirm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eeecfb;
+  border: 1px solid rgba(124, 111, 214, 0.35);
+  color: #4c3fa8;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.refresh-btn:hover:not(:disabled) {
+  background: #ded8fa;
+  border-color: rgba(124, 111, 214, 0.55);
+  transform: translateY(-1px);
+}
+.refresh-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.refresh-icon.spinning {
+  animation: spin 0.8s linear infinite;
 }
 
 .logout-btn {

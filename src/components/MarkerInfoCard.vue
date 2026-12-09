@@ -30,6 +30,21 @@ const summaryEntries = computed(() =>
     ? Object.entries(props.feature.summary).sort((a, b) => b[1] - a[1])
     : [],
 )
+
+const formattedCoords = computed(() => {
+  const coords = props.feature?.coordinates
+  const lat = coords?.[0] ?? props.feature?.props?.gps?.latitude
+  const lon = coords?.[1] ?? props.feature?.props?.gps?.longitude
+  if (lat == null || lon == null || Number.isNaN(Number(lat)) || Number.isNaN(Number(lon))) {
+    return null
+  }
+  return `${Number(lat).toFixed(5)}, ${Number(lon).toFixed(5)}`
+})
+
+const captureTimestamp = computed(() => {
+  const p = props.feature?.props
+  return p?.gps?.timestamp || p?.timestamp || p?.captured_at || null
+})
 </script>
 
 <template>
@@ -43,6 +58,17 @@ const summaryEntries = computed(() =>
       </div>
 
       <div class="mic-body">
+        <div v-if="formattedCoords || captureTimestamp" class="mic-meta">
+          <div v-if="formattedCoords" class="mic-meta-row" title="Coordenadas (Lat, Lon)">
+            <span class="mic-meta-label">Coordenadas:</span>
+            <span class="mic-meta-val">{{ formattedCoords }}</span>
+          </div>
+          <div v-if="captureTimestamp" class="mic-meta-row" title="Fecha y hora de captura">
+            <span class="mic-meta-label">Hora de registro:</span>
+            <span class="mic-meta-val">{{ captureTimestamp }}</span>
+          </div>
+        </div>
+
         <p class="mic-total">
           Total detectados: <b>{{ feature.props.total_detections }}</b>
         </p>
@@ -118,6 +144,33 @@ const summaryEntries = computed(() =>
 
 .mic-body {
   padding: 8px 14px 4px;
+}
+.mic-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  background: #f4f3ff;
+  border: 1px solid #e2def5;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.mic-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mic-meta-label {
+  color: #645e8c;
+  font-weight: 600;
+}
+.mic-meta-val {
+  color: #2b2648;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .mic-total {
   font-size: 12px;

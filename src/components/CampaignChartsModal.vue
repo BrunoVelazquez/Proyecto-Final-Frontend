@@ -271,7 +271,7 @@ const yAxisTicks = computed(() => {
           <div class="chart-card donut-section">
             <div class="chart-card-header">
               <div class="card-title-group">
-                <span class="card-title">Label Distribution</span>
+                <span class="card-title">Distribución de clases</span>
               </div>
             </div>
 

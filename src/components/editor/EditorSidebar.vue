@@ -191,7 +191,7 @@ const donutSlices = computed(() => {
 
           <!-- Donut Chart -->
           <div class="lb-chart-section">
-            <div class="lb-section-title">Label Distribution</div>
+            <div class="lb-section-title">Distribución de clases</div>
             <div class="lb-donut-wrap">
               <svg class="lb-donut-svg" viewBox="0 0 130 130">
                 <circle cx="65" cy="65" :r="donutRadius" fill="transparent" stroke="#eeecfb" stroke-width="20" />

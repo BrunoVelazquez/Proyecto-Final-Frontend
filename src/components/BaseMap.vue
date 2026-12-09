@@ -193,7 +193,7 @@ defineExpose({ loadSelectedCampaign })
       <div class="fab-position-left">
         <ButtonComp
           v-if="campaignLoaded && canEditLocation"
-          label="Calibrar GPS"
+          label="Calibrar desfasaje GPS"
           variant="primary"
           class="pill-trigger-btn pill-calibrate-btn"
           @click="startCalibration"
@@ -207,7 +207,7 @@ defineExpose({ loadSelectedCampaign })
           @click="onSnapToCoast"
         />
         <ButtonComp
-          label="Cargar campaña"
+          label="Selector de Campañas"
           variant="primary"
           class="pill-trigger-btn"
           @click="emit('requestCampaignSelect')"

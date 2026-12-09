@@ -171,7 +171,7 @@ export function useCampaign(
 
         marker.on('click', (e) => {
           L.DomEvent.stopPropagation(e)
-          selectedFeature.value = { props, summary: { ...countByClass } }
+          selectedFeature.value = { props, summary: { ...countByClass }, coordinates: [lat, lon] }
         })
 
         markersLayerGroup.value.addLayer(marker)
@@ -320,7 +320,10 @@ if (exifData?.DateTimeOriginal) {
             countByClass[d.category] = (countByClass[d.category] || 0) + 1
           }
         })
-        selectedFeature.value = { props: feature.properties, summary: countByClass }
+        const coords = feature.geometry?.coordinates?.length === 2
+          ? [feature.geometry.coordinates[1], feature.geometry.coordinates[0]]
+          : selectedFeature.value.coordinates
+        selectedFeature.value = { props: feature.properties, summary: countByClass, coordinates: coords }
       }
     }
     renderMarkers()
